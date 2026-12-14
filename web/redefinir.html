@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova senha · G2G Consult</title>
+<meta name="description" content="Área do cliente G2G Consult">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0D12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="redefinir">
+<header id="site-header"></header>
+<main class="portal">
+<div class="wrap narrow"><form class="panel-card auth" id="f-reset" novalidate>
+  <h1 class="h2">Crie uma nova senha</h1>
+  <label class="field">Nova senha (mínimo 8)<input name="senha" type="password" autocomplete="new-password" required minlength="8"></label>
+  <label class="field">Repita a senha<input name="senha2" type="password" autocomplete="new-password" required minlength="8"></label>
+  <button class="btn btn-primary btn-lg" type="submit">Salvar e entrar</button>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="portal.js" defer></script>
+</body>
+</html>

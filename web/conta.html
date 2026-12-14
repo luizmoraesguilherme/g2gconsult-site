@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha área · G2G Consult</title>
+<meta name="description" content="Área do cliente G2G Consult">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0D12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="conta">
+<header id="site-header"></header>
+<main class="portal">
+<div class="wrap conta">
+  <div class="conta-head"><div><p class="eyebrow">Minha área</p><h1 class="h2" id="ola">Olá.</h1></div>
+    <nav class="chips" aria-label="Seções"><a href="#propostas-sec">Propostas <span id="n-propostas"></span></a><a href="#produtos">Produtos</a><a href="#projetos-sec">Projetos</a><a href="#compras">Compras</a><a href="#orcamento">Pedir orçamento</a><a href="#dados">Meus dados</a></nav></div>
+  <section class="conta-sec" id="bloco-servicos" hidden><h2>Serviços: envie os acessos</h2><p class="lead-text small">O prazo de 5 a 10 dias úteis começa quando recebemos os acessos.</p><div id="servicos"></div></section>
+  <section class="conta-sec" id="propostas-sec"><h2>Propostas</h2><div id="propostas"></div></section>
+  <section class="conta-sec" id="produtos"><h2>Meus produtos</h2><div id="acessos"></div></section>
+  <section class="conta-sec" id="projetos-sec"><h2>Projetos</h2><div id="projetos"></div></section>
+  <section class="conta-sec" id="compras"><h2>Compras e cupons</h2><div id="pedidos"></div><h3 class="sub-h">Cupons</h3><div id="cupons"></div></section>
+  <section class="conta-sec" id="orcamento"><h2>Pedir orçamento</h2>
+    <form class="panel-card auth" id="f-orc" novalidate>
+      <label class="field">Serviço<select name="sku"></select></label>
+      <div class="row2"><label class="field">Onde você vende hoje<select name="canal"><option>Só loja física ou representante</option><option>Já vendo em marketplace</option><option>Tenho loja própria</option><option>Vendo em vários canais</option></select></label>
+      <label class="field">Faturamento mensal<select name="faturamento"><option>Até R$ 50 mil/mês</option><option>R$ 50 a 200 mil/mês</option><option>R$ 200 mil a 1 milhão/mês</option><option>Acima de R$ 1 milhão/mês</option><option>Prefiro não dizer</option></select></label></div>
+      <label class="field">Conte o que você precisa<textarea name="mensagem" rows="4" maxlength="900" placeholder="Canais, quantidade de produtos, prazo, o que já tem pronto."></textarea></label>
+      <button class="btn btn-primary btn-lg" type="submit">Pedir proposta</button><p class="form-msg" role="status" aria-live="polite"></p>
+    </form></section>
+  <section class="conta-sec" id="dados"><h2>Meus dados</h2>
+    <form class="panel-card auth" id="f-dados" novalidate>
+      <div class="row2"><label class="field">Nome<input name="nome" disabled></label><label class="field">E-mail<input name="email" disabled></label></div>
+      <div class="row2"><label class="field">CPF ou CNPJ<input name="documento" disabled></label><label class="field">WhatsApp<input name="whatsapp" type="tel" maxlength="20"></label></div>
+      <label class="field">Empresa<input name="empresa" maxlength="160"></label>
+      <p class="pay-note">Para mudar nome, e-mail ou documento, chame no WhatsApp.</p>
+      <button class="btn btn-ghost" type="submit">Salvar</button><p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+    <button class="small-link" type="button" id="sair">Sair da conta</button>
+  </section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="portal.js" defer></script>
+</body>
+</html>

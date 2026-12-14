@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · G2G Consult</title>
+<meta name="description" content="Área do cliente G2G Consult">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0D12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="admin">
+<header id="site-header"></header>
+<main class="portal">
+<div class="wrap admin">
+  <form class="panel-card auth narrow" id="adm-login" hidden novalidate><h1 class="h2">Admin</h1><label class="field">Token de administrador<input name="token" type="password" autocomplete="off"></label><button class="btn btn-primary" type="submit">Entrar</button><p class="form-msg"></p></form>
+  <div id="adm" hidden>
+    <div class="conta-head"><div><p class="eyebrow">Admin</p><h1 class="h2">Painel G2G</h1></div><button class="small-link" id="adm-sair" type="button">Sair</button></div>
+    <section class="conta-sec"><div id="adm-resumo"></div></section>
+    <section class="conta-sec"><h2>Pedidos <button class="small-link" id="adm-csv-pedidos" type="button">baixar CSV</button></h2><div id="adm-pedidos"></div></section>
+    <section class="conta-sec"><h2>Acessos de serviços recebidos</h2><div id="adm-briefings"></div></section>
+    <section class="conta-sec"><h2>Nova proposta</h2>
+      <form class="panel-card auth" id="f-prop" novalidate>
+        <div class="row2"><label class="field">E-mail da conta do cliente<input name="email" type="email" required></label><label class="field">Título<input name="titulo" required maxlength="150" placeholder="Implantação Multicanal · Loja X"></label></div>
+        <label class="field">Escopo, prazo e condições<textarea name="descricao" rows="5" maxlength="4000"></textarea></label>
+        <div class="row2"><label class="field">Valor (R$)<input name="valor" inputmode="decimal" required placeholder="9900"></label><label class="field">Cobrança<select name="tipo"><option value="unico">Pagamento único</option><option value="assinatura">Assinatura mensal</option></select></label></div>
+        <label class="field">Válida até<input name="validade" type="date"></label>
+        <button class="btn btn-primary" type="submit">Criar proposta</button><p class="form-msg"></p>
+      </form><div id="adm-propostas"></div></section>
+    <section class="conta-sec"><h2>Projetos</h2>
+      <div class="row2 gap">
+        <form class="panel-card auth" id="f-proj" novalidate><b>Novo projeto</b><label class="field">E-mail do cliente<input name="email" type="email"></label><label class="field">Título<input name="titulo" maxlength="150"></label><button class="btn btn-ghost" type="submit">Criar</button><p class="form-msg"></p></form>
+        <form class="panel-card auth" id="f-upd" novalidate><b>Atualizar projeto</b><label class="field">Projeto<select name="projeto"></select></label><label class="field">Atualização para o cliente<textarea name="texto" rows="3" maxlength="2000"></textarea></label><div class="row2"><label class="field">Progresso %<input name="progresso" type="number" min="0" max="100"></label><label class="field">Status<input name="status" placeholder="em andamento"></label></div><button class="btn btn-ghost" type="submit">Publicar</button><p class="form-msg"></p></form>
+      </div><div id="adm-projetos"></div></section>
+    <section class="conta-sec"><h2>Links dos produtos digitais</h2><div id="adm-acessos"></div></section>
+    <section class="conta-sec"><h2>Link para nova senha</h2><form class="panel-card auth" id="f-senha" novalidate><label class="field">E-mail do cliente<input name="email" type="email"></label><button class="btn btn-ghost" type="submit">Gerar link</button><p class="form-msg"></p></form></section>
+    <section class="conta-sec"><h2>Clientes</h2><div id="adm-clientes"></div></section>
+    <section class="conta-sec"><h2>Leads <button class="small-link" id="adm-csv-leads" type="button">baixar CSV</button></h2><div id="adm-leads"></div></section>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="portal.js" defer></script>
+</body>
+</html>

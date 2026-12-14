@@ -47,6 +47,13 @@
   targets.forEach(function (el) { io.observe(el); });
   }
 
+  // Conta: troca "Entrar" por "Minha área" quando há sessão
+  fetch('/api/me', { credentials: 'same-origin' }).then(function (r) {
+    if (!r.ok) return;
+    var a = document.getElementById('nav-account');
+    if (a) { a.textContent = 'Minha área'; a.href = '/conta.html'; }
+  }).catch(function () {});
+
   // Links de WhatsApp: número vem da API (variável WHATSAPP_NUMBER no servidor)
   fetch('/api/config').then(function (r) { return r.ok ? r.json() : {}; }).then(function (cfg) {
     if (!cfg || !cfg.whatsapp) return;
