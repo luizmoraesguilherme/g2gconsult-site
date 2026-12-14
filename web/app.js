@@ -31,7 +31,7 @@
   }
 
   // Revelar ao rolar (sem suporte: mostra tudo)
-  var targets = document.querySelectorAll('.reveal, .chart-line, #panel, .case-big');
+  var targets = document.querySelectorAll('.reveal, #panel');
   if (!('IntersectionObserver' in window)) { targets.forEach(function (el) { el.classList.add('on'); }); }
   else {
   var io = new IntersectionObserver(function (entries) {
