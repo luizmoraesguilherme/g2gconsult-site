@@ -71,6 +71,7 @@
 
   // Formulário de diagnóstico
   var form = document.getElementById('lead-form');
+  if (!form) return;
   var msg = document.getElementById('form-msg');
   var btn = document.getElementById('lead-submit');
   var params = new URLSearchParams(location.search);

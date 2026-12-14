@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const WEB_FILES = ['index.html', 'privacidade.html', 'termos.html', 'loja.html', 'checkout.html', 'entrar.html', 'conta.html', 'obrigado.html', 'redefinir.html', 'admin.html', 'styles.css', 'app.js', 'portal.js', 'favicon.svg', 'robots.txt'];
+const WEB_FILES = ['index.html', 'solucoes.html', 'raio-x.html', 'ia.html', 'cases.html', 'contato.html', 'privacidade.html', 'termos.html', 'loja.html', 'checkout.html', 'entrar.html', 'conta.html', 'obrigado.html', 'redefinir.html', 'admin.html', 'styles.css', 'app.js', 'portal.js', 'favicon.svg', 'robots.txt'];
 const API_FILES = readdirSync(join(root, 'api')).filter((f) => f.endsWith('.js')).sort();
 
 let commit = 'local';

@@ -17,7 +17,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; j._ok = r.ok; return j; }); });
   }
   var cfgP = fetch('/api/config').then(function (r) { return r.json(); }).catch(function () { return {}; });
-  function wa(msg) { return cfgP.then(function (c) { return c.whatsapp ? 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(msg) : '/#diagnostico'; }); }
+  function wa(msg) { return cfgP.then(function (c) { return c.whatsapp ? 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(msg) : '/contato.html'; }); }
   function waLinks(root) {
     (root || document).querySelectorAll('[data-wa]').forEach(function (a) {
       wa(a.dataset.wa).then(function (u) { a.href = u; if (u.indexOf('wa.me') > 0) { a.target = '_blank'; a.rel = 'noopener'; } });
@@ -46,8 +46,9 @@
   if (header) {
     header.className = 'topbar';
     header.innerHTML = '<nav class="nav" aria-label="Principal"><a class="logo" href="/">G2G <span>Consult</span><i>.</i></a>' +
-      '<div class="nav-links" id="nav-links"><a href="/">Início</a><a href="/loja.html">Planos e produtos</a><a href="/#raio-x">Raio-x</a><a href="/#case">Case</a></div>' +
+      '<div class="nav-links" id="nav-links"><a href="/">Início</a><a href="/solucoes.html">Soluções</a><a href="/raio-x.html">Raio-x</a><a href="/ia.html">IA e automação</a><a href="/cases.html">Cases</a><a href="/loja.html"' + (page === 'loja' ? ' class="on" aria-current="page"' : '') + '>Planos</a></div>' +
       '<a class="btn btn-ghost nav-account" id="nav-account" href="/entrar.html">Entrar</a>' +
+      '<a class="btn btn-primary" href="/contato.html">Agendar diagnóstico</a>' +
       '<button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav>';
     $('#menu-btn').addEventListener('click', function () { var o = header.classList.toggle('open'); this.setAttribute('aria-expanded', String(o)); });
     me.then(function (m) { if (m) { var a = $('#nav-account'); a.textContent = 'Minha área'; a.href = '/conta.html'; } });
@@ -55,7 +56,7 @@
   var footer = $('#site-footer');
   if (footer) {
     footer.innerHTML = '<div class="wrap"><div class="col"><p class="logo" style="font-size:22px">G2G <span>Consult</span><i>.</i></p><p style="color:#C9CED6">Estratégia, dados e IA para vender online.</p><p id="ft-empresa">Guilherme e Gabriela Moraes Ltda</p></div>' +
-      '<div class="links"><a href="/loja.html">Planos e produtos</a><a href="/termos.html">Termos de contratação</a><a href="/privacidade.html">Política de Privacidade</a><a data-wa="Olá! Vim pelo site da G2G Consult." href="/#diagnostico">WhatsApp (12) 99747-1994</a></div></div>';
+      '<div class="links"><a href="/solucoes.html">Soluções</a><a href="/loja.html">Planos e produtos</a><a href="/contato.html">Contato</a><a href="/termos.html">Termos de contratação</a><a href="/privacidade.html">Política de Privacidade</a><a data-wa="Olá! Vim pelo site da G2G Consult." href="/contato.html">WhatsApp (12) 99747-1994</a></div></div>';
     cfgP.then(function (c) { if (c.empresa && c.empresa.cnpj) $('#ft-empresa').textContent = c.empresa.razao + ' · CNPJ ' + c.empresa.cnpj; });
   }
   waLinks();
