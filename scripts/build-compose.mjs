@@ -44,7 +44,7 @@ services:
       PORT: "3000"
       DATA_DIR: /data
       ADMIN_TOKEN: \${ADMIN_TOKEN:-}
-      WHATSAPP_NUMBER: \${WHATSAPP_NUMBER:-}
+      WHATSAPP_NUMBER: \${WHATSAPP_NUMBER:-5512997471994}
       LEAD_WEBHOOK_URL: \${LEAD_WEBHOOK_URL:-}
       IP_SALT: \${IP_SALT:-g2g}
       TZ: America/Sao_Paulo
