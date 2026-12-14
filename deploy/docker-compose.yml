@@ -15,7 +15,7 @@ services:
       IP_SALT: ${IP_SALT:-g2g}
       TZ: America/Sao_Paulo
     labels:
-      g2g.commit: "local"
+      g2g.commit: "e3ee91d"
     configs:
       - source: api_server
         target: /app/server.js
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     depends_on: [api]
     labels:
-      g2g.commit: "local"
+      g2g.commit: "e3ee91d"
     configs:
       - source: nginx_conf
         target: /etc/nginx/conf.d/default.conf
